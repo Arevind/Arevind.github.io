@@ -3,161 +3,132 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Portfolio of Arevind Mohan, an Associate Python Developer focused on AI/ML systems, backend tooling, and practical products.">
-  <title>rvnd | Associate Python Dev - AI/ML</title>
+  <meta name="description" content="Portfolio of Arevind Mohan, an Associate Python Developer building practical AI systems, retrieval platforms, and local-first tools.">
+  <meta name="theme-color" content="#070b0a">
+  <title>rvnd | Python, AI/ML &amp; Backend</title>
   <link rel="icon" href="favicon.ico" sizes="any">
   <link rel="icon" type="image/png" href="assets/favicon-avatar.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Space+Mono:wght@400;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="preload" href="assets/fonts/GoogleSansFlex.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/GoogleSansCode.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="theme.css">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <div class="page-shell">
-    <header class="site-header">
-      <a class="site-mark" href="#top" aria-label="Back to top">$ rvnd</a>
-      <div class="header-actions">
-        <nav class="site-nav" aria-label="Primary">
-          <a href="#about">About</a>
-          <a href="#skills">Skills</a>
-          <a href="#work">Work</a>
-          <a href="#contact">Contact</a>
-        </nav>
-        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle color theme">
-          <span class="theme-toggle-label">theme</span>
-          <span class="theme-toggle-value" id="theme-toggle-value">dark</span>
-        </button>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="wm-bar" aria-label="Portfolio navigation">
+    <a class="wm-host" href="#top" aria-label="Back to top"><span>rvnd</span>@portfolio</a>
+    <nav class="wm-workspaces" aria-label="Workspaces">
+      <a class="wm-workspace is-active" href="#top" data-workspace="01"><span>01</span><b>home</b></a>
+      <a class="wm-workspace" href="#about" data-workspace="02"><span>02</span><b>about</b></a>
+      <a class="wm-workspace" href="#skills" data-workspace="03"><span>03</span><b>skills</b></a>
+      <a class="wm-workspace" href="#work" data-workspace="04"><span>04</span><b>work</b></a>
+      <a class="wm-workspace" href="#contact" data-workspace="05"><span>05</span><b>contact</b></a>
+    </nav>
+    <div class="wm-status">
+      <span class="wm-location">TRV</span>
+      <a class="wm-kernel" href="lab.html" aria-label="Open terminal lab">
+        <span class="kernel-id">tty6</span>
+        <span class="kernel-state">[idle]</span>
+        <span class="kernel-reveal">exec ./lab</span>
+      </a>
+      <span class="wm-progress" id="wm-progress">00%</span>
+      <button class="wm-theme" id="theme-toggle" type="button" aria-label="Switch color theme">[<span id="theme-toggle-value">dark</span>]</button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero workspace" id="top" data-workspace-id="01" aria-labelledby="hero-title">
+      <div class="hero-grid-line" aria-hidden="true"></div>
+      <div class="hero-copy">
+        <p class="hero-path reveal">~/portfolio <span>on main</span></p>
+        <p class="hero-identity reveal" id="hero-identity"></p>
+        <h1 class="hero-title reveal" id="hero-title">
+          AI systems that<br>
+          <span>retrieve, reason,</span><br>
+          and run <span>reliably<span class="hero-caret" aria-hidden="true">_</span></span>
+        </h1>
+        <p class="hero-summary reveal" id="hero-summary"></p>
+        <div class="hero-actions reveal">
+          <a class="command-link command-link-primary" href="#work"><span>$</span> view --work</a>
+          <a class="command-link command-link-resume" href="resume/Arevind_Mohan-Resume.pdf" target="_blank" rel="noreferrer"><span>$</span> download --resume</a>
+          <a class="command-link" href="#contact"><span>$</span> ./connect</a>
+        </div>
       </div>
-      <div class="terminal-progress" aria-label="Scroll progress">
-        <span class="terminal-progress-label">progress</span>
-        <span class="terminal-progress-track">
-          <span class="terminal-progress-bar" id="terminal-progress-bar">[------------------------------]</span>
-        </span>
-        <span class="terminal-progress-value" id="terminal-progress-value">0%</span>
+
+      <aside class="hero-process reveal" aria-label="Profile process">
+        <div class="process-titlebar">
+          <span>avatar.proc</span>
+          <span class="process-state"><i></i> running</span>
+        </div>
+        <div class="avatar-stage">
+          <div class="avatar-orbit" aria-hidden="true"></div>
+          <div class="terminal-avatar-sprite" id="terminal-avatar-art" aria-label="Animated pixel portrait of Arevind Mohan">
+            <img class="terminal-avatar-strip" src="assets/avatar-sprite-4frame-transparent-v2.png" alt="">
+          </div>
+          <span class="avatar-index mono" aria-hidden="true">PID 2806</span>
+        </div>
+        <dl class="profile-process" id="profile-process"></dl>
+      </aside>
+
+      <div class="hero-statusline reveal" aria-label="Current focus areas">
+        <span class="hero-status-prefix">[active]</span>
+        <div class="hero-status-items" id="hero-tags"></div>
+        <span class="hero-status-time" id="hero-clock">--:-- IST</span>
       </div>
-    </header>
+    </section>
 
-    <main id="top">
-      <section class="hero section-shell" data-pane="session://rvnd">
-        <div class="hero-copy">
-          <p class="eyebrow reveal" id="hero-kicker"></p>
-          <p class="hero-identity reveal" id="hero-identity"></p>
-          <h1 class="hero-title reveal">
-            AI systems that
-            <span>retrieve, reason, and run reliably<span class="hero-title-caret" aria-hidden="true">_</span></span>
-          </h1>
-          <p class="hero-summary reveal" id="hero-summary"></p>
-          <div class="hero-actions reveal">
-            <a class="button button-primary" href="#work">See selected work</a>
-            <a class="button button-accent" href="resume/Arevind_Mohan-Resume.pdf" target="_blank" rel="noreferrer">Download Resume</a>
-            <a class="button button-secondary" href="#contact">Open contact details</a>
-          </div>
-          <div class="terminal-mini-feed reveal" aria-label="Terminal status feed">
-            <span class="terminal-mini-label">status //</span>
-            <span class="terminal-mini-value" id="terminal-mini-value">booting small fun bits...</span>
-          </div>
-          <div class="terminal-sidequest reveal" aria-label="Hidden terminal side quest">
-            <span class="terminal-sidequest-prompt">$</span>
-            <a class="terminal-sidequest-link" href="lab.html">cd /lab</a>
-          </div>
+    <section class="workspace editorial-section about-section" id="about" data-workspace-id="02" aria-labelledby="about-title">
+      <header class="section-heading">
+        <p class="section-path">/home/rvnd/profile</p>
+        <h2 id="about-title">A bit<br>about me.</h2>
+      </header>
+      <div class="about-statement">
+        <span class="prompt" aria-hidden="true">&gt;</span>
+        <p id="about-copy"></p>
+      </div>
+      <dl class="profile-table" id="meta-grid"></dl>
+    </section>
+
+    <section class="workspace editorial-section skills-section" id="skills" data-workspace-id="03" aria-labelledby="skills-title">
+      <header class="section-heading">
+        <p class="section-path">rvnd@portfolio:~$ ./skills --group</p>
+        <h2 id="skills-title">Tools I<br>reach for.</h2>
+      </header>
+      <div class="skills-terminal" id="skills-grid" role="list" aria-label="Skills grouped by capability"></div>
+    </section>
+
+    <section class="workspace work-section" id="work" data-workspace-id="04" aria-labelledby="work-title">
+      <header class="work-heading">
+        <div>
+          <p class="section-path">~/work/selected</p>
+          <h2 id="work-title">Selected work.</h2>
         </div>
+        <p>Three projects spanning retrieval, local AI, and playful terminal craft.</p>
+      </header>
+      <div class="project-list" id="featured-projects"></div>
+    </section>
 
-        <aside class="hero-rail reveal" aria-label="Profile snapshot">
-          <div class="terminal-avatar hero-avatar" aria-label="Animated terminal avatar">
-            <div class="terminal-avatar-frame">
-              <p class="terminal-avatar-label">avatar.sys</p>
-              <div class="terminal-avatar-stage">
-                <div
-                  class="terminal-avatar-sprite"
-                  id="terminal-avatar-art"
-                  aria-label="Pixel sprite developer avatar"
-                >
-                  <img
-                    class="terminal-avatar-strip"
-                    src="assets/avatar-sprite-4frame-transparent-v2.png"
-                    alt=""
-                  >
-                </div>
-              </div>
-            </div>
-          </div>
-          <div class="hero-panel">
-          <p class="panel-label">Live context</p>
-          <div class="live-context-grid">
-            <div class="live-context-item">
-              <span class="live-context-key">name</span>
-              <span class="live-context-value">Arevind Mohan</span>
-            </div>
-            <div class="live-context-item">
-              <span class="live-context-key">role</span>
-              <span class="live-context-value">Associate Python dev - AI/ML</span>
-            </div>
-            <div class="live-context-item">
-              <span class="live-context-key">strengths</span>
-              <div class="hero-tags" id="hero-tags"></div>
-            </div>
-          </div>
-          </div>
-        </aside>
-      </section>
-
-      <section class="section-shell section-grid" id="about" data-parallax data-pane="about.log">
-        <div class="section-intro">
-          <h2>A bit about me.</h2>
-        </div>
-        <div class="section-body">
-          <p class="lead" id="about-copy"></p>
-          <div class="meta-grid" id="meta-grid"></div>
-        </div>
-      </section>
-
-      <section class="section-shell section-grid" id="skills" data-parallax data-pane="skills.env">
-        <div class="section-intro">
-          <h2>What I work with often.</h2>
-        </div>
-        <div class="skills-layout" id="skills-grid"></div>
-      </section>
-
-      <section class="section-shell work-section" id="work" data-parallax data-pane="projects.index">
-        <div class="section-grid">
-          <div class="section-intro">
-            <h2>Projects I have been building.</h2>
-          </div>
-          <div class="section-body">
-            <p class="support-copy">
-              Most of my work leans toward applied AI, retrieval, local-first assistants, and interfaces built to be genuinely useful.
-            </p>
-            <div class="work-signal-grid">
-              <div class="work-signal">
-                <p class="work-signal-label">Focus</p>
-                <p class="work-signal-value">Applied AI systems with product discipline</p>
-              </div>
-              <div class="work-signal">
-                <p class="work-signal-label">Pattern</p>
-                <p class="work-signal-value">Retrieval, offline assistants, and useful interfaces</p>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="featured-projects" id="featured-projects"></div>
-      </section>
-
-      <section class="section-shell closing-section" id="contact" data-pane="contact.cfg">
-        <div class="closing-copy">
-          <h2>Let&apos;s connect.</h2>
-        </div>
-
-        <div class="contact-grid" id="contact-grid"></div>
-      </section>
-    </main>
-  </div>
+    <section class="workspace contact-section" id="contact" data-workspace-id="05" aria-labelledby="contact-title">
+      <div class="contact-heading">
+        <p class="section-path">rvnd@portfolio:~$ ./connect</p>
+        <h2 id="contact-title">Let&apos;s talk.</h2>
+        <p>For applied AI, backend engineering, or an interesting build.</p>
+      </div>
+      <div class="connect-output" id="contact-grid"></div>
+      <footer class="site-footer">
+        <span>rvnd.portfolio</span>
+        <span>built with html / css / javascript</span>
+        <a href="#top">return 0; ↑</a>
+      </footer>
+    </section>
+  </main>
 
   <div class="secret-terminal" id="secret-terminal" aria-hidden="true">
     <div class="secret-terminal-window" role="dialog" aria-modal="true" aria-labelledby="secret-terminal-title">
       <div class="secret-terminal-head">
-        <p class="secret-terminal-title" id="secret-terminal-title">secret.sys</p>
-        <button class="secret-terminal-close" id="secret-terminal-close" type="button" aria-label="Close secret terminal">exit</button>
+        <p id="secret-terminal-title">secret.sys</p>
+        <button id="secret-terminal-close" type="button" aria-label="Close secret terminal">[esc]</button>
       </div>
       <div class="secret-terminal-body" id="secret-terminal-body"></div>
     </div>

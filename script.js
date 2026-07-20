@@ -3,329 +3,381 @@ const siteData = {
     name: "Arevind Mohan",
     shortName: "rvnd",
     role: "Associate Python Dev - AI/ML",
-    kicker: "boot log // applied ai, retrieval, voice, backend product work",
-    heroSummary:
-      "I build retrieval systems, offline assistants, and backend-heavy tools that turn technical depth into something people can actually use.",
-    about:
-      "I enjoy building systems that hold up under real constraints: local-first where it helps, clear in how they behave, and polished enough to feel good to use. Most of my work sits around applied AI, backend engineering, voice interaction, and practical tooling.",
+    heroSummary: "I build retrieval systems, offline assistants, and backend-heavy tools that turn technical depth into something people can actually use.",
+    about: "I enjoy building systems that hold up under real constraints: local-first where it helps, clear in how they behave, and polished enough to feel good to use. Most of my work sits around applied AI, backend engineering, voice interaction, and practical tooling.",
     tags: ["RAG systems", "backend engineering", "offline AI", "voice-first tools"],
+    process: [
+      ["name", "Arevind Mohan"],
+      ["role", "Associate Python dev - AI/ML"],
+      ["base", "Trivandrum, Kerala"]
+    ],
     meta: [
-      { label: "Base", value: "Trivandrum, Kerala" },
-      { label: "Availability", value: "Working full-time. Open to interesting opportunities and collaborations." },
-      { label: "Resume", value: "View resume", href: "resume/Arevind_Mohan-Resume.pdf" },
-      { label: "Email", value: "arevindmohan@gmail.com" }
+      { label: "base", value: "Trivandrum, Kerala" },
+      { label: "role", value: "Associate Python dev - AI/ML" },
+      { label: "availability", value: "Working full-time. Open to interesting opportunities and collaborations." },
+      { label: "email", value: "arevindmohan@gmail.com", href: "mailto:arevindmohan@gmail.com" },
+      { label: "resume", value: "Arevind_Mohan-Resume.pdf", href: "resume/Arevind_Mohan-Resume.pdf" }
     ]
   },
   skills: [
-    {
-      title: "AI / LLM Systems",
-      items: ["RAG", "LLMs", "Ollama", "offline LLMs", "LangChain", "LangGraph", "CrewAI", "prompt engineering", "guardrails"]
-    },
-    {
-      title: "Retrieval & Search",
-      items: ["Qdrant", "ChromaDB", "embeddings", "semantic search", "document retrieval", "knowledge base prep", "chunking", "metadata pipelines"]
-    },
-    {
-      title: "Backend & APIs",
-      items: ["Python", "FastAPI", "Flask", "REST APIs", "backend automation", "IMAP/SMTP workflows"]
-    },
-    {
-      title: "Data & Ingestion",
-      items: ["PDF/Text processing", "web scraping", "structured data extraction", "Pandas", "NumPy", "document parsing"]
-    },
-    {
-      title: "Infra & Product Stack",
-      items: ["Docker", "Redis", "Kafka", "Git", "GitHub", "Next.js", "React", "HTML/CSS"]
-    }
+    { title: "AI / LLM Systems", items: ["RAG", "LLMs", "vLLM", "llama.cpp", "Ollama", "LangChain", "LangGraph", "CrewAI", "reranking", "guardrails"] },
+    { title: "Retrieval & Search", items: ["Qdrant", "ChromaDB", "embeddings", "semantic search", "document retrieval", "chunking", "metadata pipelines"] },
+    { title: "Backend & APIs", items: ["Python", "FastAPI", "Flask", "REST APIs", "backend automation", "IMAP / SMTP"] },
+    { title: "Data & Ingestion", items: ["PDF / text processing", "web scraping", "structured extraction", "Pandas", "NumPy", "document parsing"] },
+    { title: "Infra & Product", items: ["Docker", "Redis", "Kafka", "Git", "GitHub", "Next.js", "React", "HTML / CSS"] }
   ],
   featuredProjects: [
     {
       name: "vecseek",
       kicker: "Flagship build",
       href: "https://github.com/Arevind/vecseek",
-      problem:
-        "Managing document search across different workspaces without relying on a hosted retrieval product.",
-      built:
-        "A self-hosted multi-workspace RAG platform with document upload, indexing, search, and a dashboard for running queries through UI or API.",
-      stack: ["Python", "FastAPI", "Next.js", "Qdrant", "SQLite", "OpenAI / Ollama"]
-      ,
-      result:
-        "A single system for document retrieval, workspace separation, and search workflows that can run locally or self-hosted."
+      visual: "retrieval",
+      problem: "Managing document search across different workspaces without relying on a hosted retrieval product.",
+      built: "A self-hosted multi-workspace RAG platform with document upload, indexing, search, and a dashboard for running queries through UI or API.",
+      stack: ["Python", "FastAPI", "Next.js", "Qdrant", "SQLite", "OpenAI / Ollama"],
+      result: "A single system for workspace-separated document retrieval and search workflows that can run locally or self-hosted."
     },
     {
       name: "raven",
       kicker: "Local-first assistant",
       href: "https://github.com/Arevind/raven",
-      problem:
-        "Most voice assistants depend on cloud services and break privacy or offline usability.",
-      built:
-        "An offline voice assistant built around local LLM inference, speech input and output, and function calling on CPU-friendly hardware.",
-      stack: ["Python", "FastAPI", "Docker", "Speech", "Local LLMs", "Function calling"]
-      ,
-      result:
-        "A privacy-first assistant that can handle spoken interaction and local automation without sending data to external services."
+      visual: "voice",
+      problem: "Most voice assistants depend on cloud services, limiting privacy and offline usability.",
+      built: "An offline voice assistant built around local LLM inference, speech input and output, and function calling on CPU-friendly hardware.",
+      stack: ["Python", "FastAPI", "Docker", "Speech", "Local LLMs", "Function calling"],
+      result: "A privacy-first assistant that handles spoken interaction and local automation without sending data to external services."
     },
     {
       name: "ascii-cake",
       kicker: "Personality project",
       href: "https://github.com/Arevind/ascii-cake",
-      problem:
-        "A normal terminal script felt too flat for something meant to be fun and memorable.",
-      built:
-        "A terminal birthday experience with ASCII art, fireworks, music, and timed interaction sequences.",
-      stack: ["Python", "Rich", "Pygame", "CLI design"]
-      ,
-      result:
-        "A playful CLI project that turns the terminal into a small interactive event instead of a plain one-off script."
+      visual: "ascii",
+      problem: "A normal terminal script felt too flat for something meant to be fun and memorable.",
+      built: "A terminal birthday experience with ASCII art, fireworks, music, and timed interaction sequences.",
+      stack: ["Python", "Rich", "Pygame", "CLI design"],
+      result: "A playful CLI project that turns the terminal into a small interactive event instead of a one-off script."
     }
   ],
   contact: [
-    {
-      title: "GitHub",
-      text: "Public repos, experiments, and project work.",
-      label: "github.com/Arevind",
-      href: "https://github.com/Arevind"
-    },
-    {
-      title: "Email",
-      text: "The best way to reach me directly.",
-      label: "arevindmohan@gmail.com",
-      href: "mailto:arevindmohan@gmail.com"
-    },
-    {
-      title: "LinkedIn",
-      text: "A quick overview of my experience and work history.",
-      label: "linkedin.com/in/arevind-mohan/",
-      href: "https://linkedin.com/in/arevind-mohan/"
-    },
-    {
-      title: "Resume",
-      text: "A PDF version of my resume.",
-      label: "View resume",
-      href: "resume/Arevind_Mohan-Resume.pdf"
-    }
+    { command: "git remote -v", text: "Public repositories and current project work.", label: "github.com/Arevind", href: "https://github.com/Arevind" },
+    { command: "mail --compose", text: "The quickest way to reach me directly.", label: "arevindmohan@gmail.com", href: "mailto:arevindmohan@gmail.com" },
+    { command: "open linkedin", text: "Experience, roles, and professional updates.", label: "linkedin.com/in/arevind-mohan", href: "https://linkedin.com/in/arevind-mohan/" },
+    { command: "get resume.pdf", text: "A concise PDF overview of my experience.", label: "Download resume", href: "resume/Arevind_Mohan-Resume.pdf", resume: true }
   ]
 };
 
 const themeStorageKey = "rvnd-theme";
-const terminalMiniMessages = [
-  "uptime: curious and caffeinated",
-  "favorite command: rg",
-  "shell: terminal-first, gui-optional",
-  "mood: shipping quietly",
-  "side quest: making tools less annoying"
-];
-const secretTerminalNavigation = {
-  lab: "lab.html",
-  "cd /lab": "lab.html",
-  "./sidequest": "lab.html"
-};
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
 const secretTerminalCommands = {
-  sudo: [
-    "$ sudo make it awesome",
-    "[sudo] password for rvnd: ********",
-    "permission denied: already in progress",
-    "hint: try neofetch"
-  ],
-  neofetch: [
-    "rvnd@portfolio",
-    "------------------------------",
-    "role: Associate Python dev - AI/ML",
-    "base: Trivandrum, Kerala",
-    "focus: rag, backend, offline ai",
-    "bonus: terminal chaos in moderation"
-  ],
-  "cat /dev/portfolio": [
-    "$ cat /dev/portfolio",
-    "output: practical ai systems, clean backend work, and a few fun edges",
-    "status: readable by humans"
-  ],
-  lab: [
-    "$ lab",
-    "side quest located",
-    "hint: try cd /lab"
-  ]
+  sudo: ["$ sudo make it awesome", "[sudo] password for rvnd: ********", "permission denied: already in progress", "hint: try neofetch"],
+  neofetch: ["rvnd@portfolio", "------------------------------", "role: Associate Python dev - AI/ML", "base: Trivandrum, Kerala", "focus: rag, backend, offline ai", "wm: editorial-tiling"],
+  "cat /dev/portfolio": ["$ cat /dev/portfolio", "practical ai systems, clean backend work, and a few fun edges", "status: readable by humans"]
 };
 
-function setText(id, value) {
-  const element = document.getElementById(id);
-  if (element) {
-    element.textContent = value;
-  }
-}
-
-function createTag(tagName, className, text) {
-  const element = document.createElement(tagName);
-  if (className) {
-    element.className = className;
-  }
-  element.textContent = text;
+function createElement(tag, className, text) {
+  const element = document.createElement(tag);
+  if (className) element.className = className;
+  if (text !== undefined) element.textContent = text;
   return element;
 }
 
-function renderMeta() {
-  const container = document.getElementById("meta-grid");
+function appendLinkAttributes(link, href) {
+  link.href = href;
+  if (href.startsWith("http") || href.endsWith(".pdf")) {
+    link.target = "_blank";
+    link.rel = "noreferrer";
+  }
+}
+
+function renderProfile() {
+  document.getElementById("hero-identity").textContent = `${siteData.profile.name} / ${siteData.profile.role}`;
+  document.getElementById("hero-summary").textContent = siteData.profile.heroSummary;
+  document.getElementById("about-copy").textContent = siteData.profile.about;
+
+  const process = document.getElementById("profile-process");
+  siteData.profile.process.forEach(([key, value]) => {
+    process.append(createElement("dt", "", key), createElement("dd", "", value));
+  });
+
+  const tags = document.getElementById("hero-tags");
+  siteData.profile.tags.forEach((tag) => tags.append(createElement("span", "", tag)));
+
+  const meta = document.getElementById("meta-grid");
   siteData.profile.meta.forEach((item) => {
-    const metaItem = createTag("div", "meta-item");
-    metaItem.append(createTag("p", "meta-label", item.label));
-
+    meta.append(createElement("dt", "", item.label));
+    const description = createElement("dd");
     if (item.href) {
-      const valueLink = createTag("a", "meta-value meta-link", item.value);
-      valueLink.href = item.href;
-      if (item.href.startsWith("http") || item.href.endsWith(".pdf")) {
-        valueLink.target = "_blank";
-        valueLink.rel = "noreferrer";
-      }
-      metaItem.append(valueLink);
+      const link = createElement("a", "", item.value);
+      appendLinkAttributes(link, item.href);
+      description.append(link);
     } else {
-      metaItem.append(createTag("p", "meta-value", item.value));
+      description.textContent = item.value;
     }
-
-    container.append(metaItem);
+    meta.append(description);
   });
 }
 
 function renderSkills() {
   const container = document.getElementById("skills-grid");
   siteData.skills.forEach((group) => {
-    const article = createTag("article", "skill-group");
-
-    const header = createTag("div", "skill-group-header");
-    header.append(createTag("h3", "skill-group-title", group.title));
-
-    const stack = createTag("div", "skill-chip-list");
-    group.items.forEach((item) => {
-      stack.append(createTag("span", "skill-chip", item));
-    });
-
-    article.append(header, stack);
-    container.append(article);
+    const row = createElement("article", "skill-row");
+    row.setAttribute("role", "listitem");
+    row.tabIndex = 0;
+    row.append(createElement("h3", "skill-group-title", group.title));
+    const values = createElement("div", "skill-values");
+    group.items.forEach((item) => values.append(createElement("span", "", item)));
+    row.append(values);
+    container.append(row);
   });
 }
 
-function renderFeaturedProjects() {
+function createRetrievalVisual() {
+  const pipeline = createElement("div", "pipeline");
+  [
+    ["01", "upload", "documents"],
+    ["02", "chunk + embed", "vectors"],
+    ["03", "index", "qdrant"],
+    ["04", "retrieve + answer", "response"]
+  ].forEach(([index, label, state]) => {
+    const node = createElement("div", "pipeline-node");
+    node.append(createElement("i"), createElement("b", "", `${index}  ${label}`), createElement("em", "", state));
+    pipeline.append(node);
+  });
+  return pipeline;
+}
+
+function createVoiceVisual() {
+  const process = createElement("div", "voice-process");
+  const status = createElement("div", "voice-status");
+  status.append(createElement("span", "", "raven.proc / cpu"), createElement("span", "", "● LOCAL ONLY"));
+  const waveform = createElement("div", "waveform");
+  [30, 62, 88, 42, 75, 100, 55, 82, 38, 66, 94, 46, 72, 34, 58, 86, 44].forEach((height, index) => {
+    const bar = createElement("i");
+    bar.style.setProperty("--wave-height", `${height}%`);
+    bar.style.setProperty("--wave-delay", `${index * -0.08}s`);
+    waveform.append(bar);
+  });
+  const route = createElement("div", "voice-route");
+  ["speech.in", "local.llm", "function.out"].forEach((label) => route.append(createElement("span", "", label)));
+  process.append(status, waveform, route);
+  return process;
+}
+
+const cakeFrames = [
+`       .  *  .
+    *    /|\\    *
+        /_|_\\
+       |     |
+     __|_____|__
+    |  HAPPY    |
+    |  BIRTHDAY |
+    |___________|
+  [ event queued ]`,
+`    *     .     *
+       .  /|\\
+   .     /_|_\\   .
+        |     |
+      __|_____|__
+     |  HAPPY    |
+     |  BIRTHDAY |
+     |___________|
+  [ lighting candles ]`,
+`  .   *   +   *   .
+       \\  |  /
+        \\ | /
+      __\\|/__
+     |  HAPPY    |
+     |  BIRTHDAY |
+     |___________|
+  [ fireworks: ready ]`
+];
+
+function createAsciiVisual() {
+  return createElement("pre", "ascii-process", cakeFrames[0]);
+}
+
+function createProjectVisual(type) {
+  if (type === "retrieval") return createRetrievalVisual();
+  if (type === "voice") return createVoiceVisual();
+  return createAsciiVisual();
+}
+
+function createProjectDetail(label, content, isStack = false) {
+  const detail = createElement("div", "project-detail");
+  detail.append(createElement("p", "project-detail-label", label));
+  if (isStack) {
+    const stack = createElement("div", "project-stack");
+    content.forEach((item) => stack.append(createElement("span", "", item)));
+    detail.append(stack);
+  } else {
+    detail.append(createElement("p", "project-detail-copy", content));
+  }
+  return detail;
+}
+
+function renderProjects() {
   const container = document.getElementById("featured-projects");
-  siteData.featuredProjects.forEach((project) => {
-    const article = createTag("article", "project-card");
+  siteData.featuredProjects.forEach((project, index) => {
+    const row = createElement("article", "project-row");
+    row.dataset.visual = project.visual;
 
-    const left = createTag("div", "project-summary");
-    left.append(createTag("p", "project-kicker", project.kicker));
+    const visualWrap = createElement("div", "project-visual-wrap");
+    visualWrap.append(createElement("p", "project-index", `0${index + 1} / 03  ::  ${project.visual}.proc`));
+    const visual = createElement("div", "project-visual");
+    visual.dataset.process = `${project.name}.proc / running`;
+    visual.setAttribute("aria-hidden", "true");
+    visual.append(createProjectVisual(project.visual));
+    visualWrap.append(visual);
 
-    const titleRow = createTag("div", "project-title-row");
-    titleRow.append(createTag("h3", "project-title", project.name));
-    const link = createTag("a", "project-link", "View repo");
-    link.href = project.href;
-    link.target = "_blank";
-    link.rel = "noreferrer";
+    const copy = createElement("div", "project-copy-wrap");
+    copy.append(createElement("p", "project-kicker", project.kicker));
+    const titleRow = createElement("div", "project-title-row");
+    titleRow.append(createElement("h3", "project-title", project.name));
+    const link = createElement("a", "project-link", "view repo");
+    appendLinkAttributes(link, project.href);
     titleRow.append(link);
-    left.append(titleRow);
-    left.append(createTag("p", "project-detail-label", "Problem"));
-    left.append(createTag("p", "project-copy", project.problem));
+    copy.append(titleRow);
 
-    const right = createTag("div", "project-detail");
-    const builtLabel = createTag("p", "project-detail-label", "What I built");
-    const builtCopy = createTag("p", "project-impact", project.built);
-    const stackLabel = createTag("p", "project-detail-label", "Tech stack");
-
-    const stack = createTag("div", "stack-list");
-    project.stack.forEach((item) => stack.append(createTag("span", "", item)));
-    const resultLabel = createTag("p", "project-detail-label", "Result / impact");
-    const resultCopy = createTag("p", "project-impact", project.result);
-
-    right.append(builtLabel, builtCopy, stackLabel, stack, resultLabel, resultCopy);
-
-    article.append(left, right);
-    container.append(article);
+    const details = createElement("div", "project-details");
+    details.append(
+      createProjectDetail("Problem", project.problem),
+      createProjectDetail("What I built", project.built),
+      createProjectDetail("Tech stack", project.stack, true),
+      createProjectDetail("Result / impact", project.result)
+    );
+    copy.append(details);
+    row.append(visualWrap, copy);
+    container.append(row);
   });
 }
 
 function renderContact() {
   const container = document.getElementById("contact-grid");
   siteData.contact.forEach((item) => {
-    const article = createTag("article", "contact-card");
-    const row = createTag("div", "contact-row");
-    row.append(createTag("h3", "contact-title", item.title));
-
-    const link = createTag("a", "contact-link", item.label);
-    link.href = item.href;
-    if (item.href.startsWith("http")) {
-      link.target = "_blank";
-      link.rel = "noreferrer";
-    }
-
+    const row = createElement("div", `contact-row${item.resume ? " is-resume" : ""}`);
+    row.append(createElement("span", "contact-command", `$ ${item.command}`));
+    row.append(createElement("span", "contact-description", item.text));
+    const link = createElement("a", "contact-link", item.label);
+    appendLinkAttributes(link, item.href);
     row.append(link);
-    article.append(row);
-    article.append(createTag("p", "contact-text", item.text));
-    container.append(article);
+    container.append(row);
   });
 }
 
-function renderTags() {
-  const container = document.getElementById("hero-tags");
-  siteData.profile.tags.forEach((tag) => {
-    container.append(createTag("span", "", tag));
+function getPreferredTheme() {
+  const saved = window.localStorage.getItem(themeStorageKey);
+  if (saved === "dark" || saved === "light") return saved;
+  return window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+}
+
+function applyTheme(theme) {
+  document.body.dataset.theme = theme;
+  document.getElementById("theme-toggle-value").textContent = theme;
+  document.querySelector('meta[name="theme-color"]').content = theme === "light" ? "#f3efe6" : "#070b0a";
+}
+
+function setupTheme() {
+  applyTheme(getPreferredTheme());
+  document.getElementById("theme-toggle").addEventListener("click", () => {
+    const next = document.body.dataset.theme === "light" ? "dark" : "light";
+    window.localStorage.setItem(themeStorageKey, next);
+    applyTheme(next);
   });
 }
 
-function populateContent() {
-  document.title = `${siteData.profile.shortName} | ${siteData.profile.role}`;
-  setText("hero-kicker", siteData.profile.kicker);
-  setText("hero-identity", `${siteData.profile.name} / ${siteData.profile.role}`);
-  setText("hero-summary", siteData.profile.heroSummary);
-  setText("about-copy", siteData.profile.about);
-  renderTags();
-  renderMeta();
-  renderSkills();
-  renderFeaturedProjects();
-  renderContact();
-}
+function setupAvatarSprite() {
+  const viewport = document.getElementById("terminal-avatar-art");
+  if (!viewport) return;
 
-function setupTerminalMiniFeed() {
-  const element = document.getElementById("terminal-mini-value");
-  if (!element) {
-    return;
+  const nativeFrameWidth = 627;
+  const frameOffsets = [0, 7.5, 14.5, 22.5];
+  const framePositions = [0, 33.333, 66.667, 100];
+  let frame = 0;
+
+  function renderFrame() {
+    const correction = (frameOffsets[frame] * viewport.clientWidth) / nativeFrameWidth;
+    viewport.style.backgroundPosition = `calc(${framePositions[frame]}% + ${correction}px) center`;
   }
 
+  renderFrame();
+  if (!reduceMotion) {
+    window.setInterval(() => {
+      if (document.hidden) return;
+      frame = (frame + 1) % 4;
+      renderFrame();
+    }, 310);
+  }
+  window.addEventListener("resize", renderFrame);
+}
+
+function setupClock() {
+  const clock = document.getElementById("hero-clock");
+  function update() {
+    const time = new Intl.DateTimeFormat("en-GB", { hour: "2-digit", minute: "2-digit", hour12: false, timeZone: "Asia/Kolkata" }).format(new Date());
+    clock.textContent = `${time} IST`;
+  }
+  update();
+  window.setInterval(() => { if (!document.hidden) update(); }, 30000);
+}
+
+function setupWorkspaceTracking() {
+  const sections = document.querySelectorAll("[data-workspace-id]");
+  const links = document.querySelectorAll(".wm-workspace");
+  const observer = new IntersectionObserver((entries) => {
+    const visible = entries.filter((entry) => entry.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+    if (!visible) return;
+    const active = visible.target.dataset.workspaceId;
+    links.forEach((link) => link.classList.toggle("is-active", link.dataset.workspace === active));
+  }, { rootMargin: "-25% 0px -60%", threshold: [0, 0.15, 0.4] });
+  sections.forEach((section) => observer.observe(section));
+
+  const projectObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => entry.target.classList.toggle("is-inview", entry.isIntersecting));
+  }, { threshold: 0.25 });
+  document.querySelectorAll(".project-row").forEach((project) => projectObserver.observe(project));
+}
+
+function setupScrollProgress() {
+  const output = document.getElementById("wm-progress");
+  let ticking = false;
+  function update() {
+    const range = document.documentElement.scrollHeight - window.innerHeight;
+    const value = range > 0 ? Math.min(100, Math.max(0, Math.round((window.scrollY / range) * 100))) : 0;
+    output.textContent = `${String(value).padStart(2, "0")}%`;
+    ticking = false;
+  }
+  window.addEventListener("scroll", () => {
+    if (!ticking) {
+      window.requestAnimationFrame(update);
+      ticking = true;
+    }
+  }, { passive: true });
+  update();
+}
+
+function revealHero() {
+  document.querySelectorAll(".reveal").forEach((item, index) => {
+    window.setTimeout(() => item.classList.add("is-visible"), reduceMotion ? 0 : 110 * index);
+  });
+}
+
+function setupAsciiProcess() {
+  const output = document.querySelector(".ascii-process");
+  if (!output || reduceMotion) return;
   let index = 0;
-  element.textContent = terminalMiniMessages[index];
-
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    return;
-  }
-
   window.setInterval(() => {
-    index = (index + 1) % terminalMiniMessages.length;
-    element.classList.remove("is-live");
-    window.setTimeout(() => {
-      element.textContent = terminalMiniMessages[index];
-      element.classList.add("is-live");
-    }, 90);
-  }, 3200);
-}
-
-function setupSiteMarkPrompt() {
-  const siteMark = document.querySelector(".site-mark");
-  if (!(siteMark instanceof HTMLElement)) {
-    return;
-  }
-
-  const prompts = ["$ rvnd", "$ whoami", "$ pwd", "$ ./portfolio --help"];
-  let index = 0;
-
-  siteMark.addEventListener("click", () => {
-    index = (index + 1) % prompts.length;
-    siteMark.textContent = prompts[index];
-  });
+    if (document.hidden || !output.closest(".project-row")?.classList.contains("is-inview")) return;
+    index = (index + 1) % cakeFrames.length;
+    output.textContent = cakeFrames[index];
+  }, 900);
 }
 
 function setupSecretTerminal() {
   const overlay = document.getElementById("secret-terminal");
-  const body = document.getElementById("secret-terminal-body");
-  const closeButton = document.getElementById("secret-terminal-close");
-  if (!(overlay instanceof HTMLElement) || !(body instanceof HTMLElement) || !(closeButton instanceof HTMLButtonElement)) {
-    return;
-  }
-
+  const output = document.getElementById("secret-terminal-body");
+  const close = document.getElementById("secret-terminal-close");
+  const labLink = document.querySelector(".wm-kernel");
   let buffer = "";
   let resetTimer;
   let loadTimer;
@@ -336,230 +388,79 @@ function setupSecretTerminal() {
     overlay.setAttribute("aria-hidden", "true");
   }
 
-  function openTerminal(command) {
-    const lines = secretTerminalCommands[command];
-    if (!lines) {
-      return;
-    }
-
-    body.innerHTML = "";
-    lines.forEach((line) => {
-      body.append(createTag("p", "secret-terminal-line", line));
-    });
-    overlay.classList.add("is-open");
-    overlay.setAttribute("aria-hidden", "false");
-  }
-
-  function renderTerminalLines(lines, stepMs = 180) {
-    body.innerHTML = "";
+  function showLines(lines, delay = 0) {
+    output.innerHTML = "";
     lines.forEach((line, index) => {
-      const row = createTag("p", "secret-terminal-line", line.text);
-      row.style.opacity = "0";
-      if (line.tone) {
-        row.classList.add(`secret-terminal-line-${line.tone}`);
-      }
-      body.append(row);
-      window.setTimeout(() => {
-        row.style.opacity = "1";
-      }, stepMs * index);
+      const item = typeof line === "string" ? { text: line } : line;
+      const row = createElement("p", `secret-terminal-line${item.tone ? ` secret-terminal-line-${item.tone}` : ""}`, item.text);
+      if (delay) row.style.opacity = "0";
+      output.append(row);
+      if (delay) window.setTimeout(() => { row.style.opacity = "1"; }, index * delay);
     });
-  }
-
-  function launchLab(href, command) {
-    const funnyScripts = [
-      { text: `$ ${command}` },
-      { text: "[info] mounting /lab", tone: "ok" },
-      { text: "[warn] snake.bin requested keyboard privileges", tone: "warn" },
-      { text: "[danger] ascii pet escaped sandbox for 0.4 seconds", tone: "danger" },
-      { text: "[info] chmod +x fun.sh", tone: "ok" },
-      { text: "[warn] sl locomotive warming up in background", tone: "warn" },
-      { text: "[danger] cowsay detected excessive confidence levels", tone: "danger" },
-      { text: "[info] starting fortune.sys", tone: "ok" },
-      { text: "[info] waking autonomous pet.proc", tone: "ok" },
-      { text: "[warn] harmless terminal chaos buffer at 97%", tone: "warn" },
-      { text: "launching /lab ...", tone: "ok" }
-    ];
-
-    renderTerminalLines(funnyScripts, 260);
-
     overlay.classList.add("is-open");
     overlay.setAttribute("aria-hidden", "false");
-    loadTimer = window.setTimeout(() => {
-      window.location.href = href;
-    }, 3600);
+    close.focus();
   }
+
+  function launchLab(command) {
+    showLines([
+      { text: `$ ${command}` },
+      { text: "[ok] mounting /lab", tone: "ok" },
+      { text: "[warn] snake.bin overclocked itself", tone: "warn" },
+      { text: "[danger] pet.proc acquired root snacks", tone: "danger" },
+      { text: "[ok] chmod +x harmless-chaos.sh", tone: "ok" },
+      { text: "[warn] locomotive warming up in /dev/null", tone: "warn" },
+      { text: "[danger] cowsay confidence exceeds safe limits", tone: "danger" },
+      { text: "[danger] purge.exe detected meeting_that_could_be_email", tone: "danger" },
+      { text: "[warn] whimsy buffer at 97%", tone: "warn" },
+      { text: "launching /lab ...", tone: "ok" }
+    ], 310);
+    loadTimer = window.setTimeout(() => { window.location.href = "lab.html"; }, 3600);
+  }
+
+  labLink.addEventListener("click", (event) => {
+    event.preventDefault();
+    launchLab("exec tty6");
+  });
 
   window.addEventListener("keydown", (event) => {
     if (overlay.classList.contains("is-open") && event.key === "Escape") {
       closeTerminal();
       return;
     }
-
-    if (event.ctrlKey || event.metaKey || event.altKey || event.key.length !== 1) {
-      return;
-    }
-
-    buffer = `${buffer}${event.key.toLowerCase()}`.slice(-24);
+    if (event.ctrlKey || event.metaKey || event.altKey || event.key.length !== 1) return;
+    buffer = `${buffer}${event.key.toLowerCase()}`.slice(-28);
     window.clearTimeout(resetTimer);
-    resetTimer = window.setTimeout(() => {
+    resetTimer = window.setTimeout(() => { buffer = ""; }, 4200);
+
+    ["cd /lab", "./sidequest", "lab"].some((command) => {
+      if (!buffer.endsWith(command)) return false;
+      launchLab(command);
       buffer = "";
-    }, 4200);
-
-    Object.entries(secretTerminalNavigation).forEach(([command, href]) => {
-      if (buffer.endsWith(command)) {
-        launchLab(href, command);
-        buffer = "";
-      }
+      return true;
     });
 
-    Object.keys(secretTerminalCommands).forEach((command) => {
-      if (buffer.endsWith(command)) {
-        openTerminal(command);
-        buffer = "";
-      }
+    Object.entries(secretTerminalCommands).some(([command, lines]) => {
+      if (!buffer.endsWith(command)) return false;
+      showLines(lines);
+      buffer = "";
+      return true;
     });
   });
 
-  closeButton.addEventListener("click", closeTerminal);
-  overlay.addEventListener("click", (event) => {
-    if (event.target === overlay) {
-      closeTerminal();
-    }
-  });
+  close.addEventListener("click", closeTerminal);
+  overlay.addEventListener("click", (event) => { if (event.target === overlay) closeTerminal(); });
 }
 
-function getPreferredTheme() {
-  const savedTheme = window.localStorage.getItem(themeStorageKey);
-  if (savedTheme === "dark" || savedTheme === "light") {
-    return savedTheme;
-  }
-
-  return window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
-}
-
-function applyTheme(theme) {
-  document.body.setAttribute("data-theme", theme);
-
-  const toggleValue = document.getElementById("theme-toggle-value");
-  if (toggleValue) {
-    toggleValue.textContent = theme;
-  }
-}
-
-function setupThemeToggle() {
-  const toggle = document.getElementById("theme-toggle");
-  if (!toggle) {
-    return;
-  }
-
-  applyTheme(getPreferredTheme());
-
-  toggle.addEventListener("click", () => {
-    const currentTheme = document.body.getAttribute("data-theme") === "light" ? "light" : "dark";
-    const nextTheme = currentTheme === "light" ? "dark" : "light";
-    window.localStorage.setItem(themeStorageKey, nextTheme);
-    applyTheme(nextTheme);
-  });
-}
-
-function setupAvatarSprite() {
-  const sprite = document.querySelector(".terminal-avatar-strip");
-  const viewport = document.getElementById("terminal-avatar-art");
-  if (!(sprite instanceof HTMLImageElement) || !(viewport instanceof HTMLElement)) {
-    return;
-  }
-
-  const frameCount = 4;
-  const nativeFrameWidth = 627;
-  const frameOffsets = [0, 7.5, 14.5, 22.5];
-  let frameIndex = 0;
-
-  function renderFrame(index) {
-    const viewportWidth = viewport.clientWidth;
-    if (!viewportWidth) {
-      return;
-    }
-
-    const correction = (frameOffsets[index] * viewportWidth) / nativeFrameWidth;
-    sprite.style.transform = `translateX(calc(${-25 * index}% + ${correction}px))`;
-  }
-
-  renderFrame(frameIndex);
-
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    return;
-  }
-
-  window.setInterval(() => {
-    frameIndex = (frameIndex + 1) % frameCount;
-    renderFrame(frameIndex);
-  }, 280);
-
-  window.addEventListener("resize", () => renderFrame(frameIndex));
-}
-
-function updateScrollProgress() {
-  const scrollRange = document.documentElement.scrollHeight - window.innerHeight;
-  const ratio = scrollRange <= 0 ? 0 : window.scrollY / scrollRange;
-  const clamped = Math.max(0, Math.min(1, ratio));
-  const percent = Math.round(clamped * 100);
-  const progressBar = document.getElementById("terminal-progress-bar");
-  const progressValue = document.getElementById("terminal-progress-value");
-  const track = progressBar?.parentElement;
-  const trackWidth = track?.clientWidth ?? 0;
-  const sampleCharWidth = 8;
-  const totalSlots = Math.max(24, Math.floor(trackWidth / sampleCharWidth) - 2);
-  const filledSlots = Math.round(clamped * totalSlots);
-  const filled = "\u2588".repeat(filledSlots);
-  const empty = "-".repeat(Math.max(0, totalSlots - filledSlots));
-
-  document.body.style.setProperty("--scroll-progress", `${clamped * 100}%`);
-
-  if (progressBar) {
-    progressBar.textContent = `[${filled}${empty}]`;
-  }
-
-  if (progressValue) {
-    progressValue.textContent = `${percent}%`;
-  }
-}
-
-function revealHero() {
-  const items = document.querySelectorAll(".reveal");
-  items.forEach((item, index) => {
-    window.setTimeout(() => {
-      item.classList.add("is-visible");
-    }, 140 * index);
-  });
-}
-
-function updateParallax() {
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    return;
-  }
-
-  const blocks = document.querySelectorAll("[data-parallax]");
-  const viewportHeight = window.innerHeight;
-
-  blocks.forEach((block) => {
-    const rect = block.getBoundingClientRect();
-    const distance = rect.top - viewportHeight * 0.55;
-    const shift = Math.max(-18, Math.min(18, distance * -0.02));
-    block.style.setProperty("--parallax-shift", `${shift}px`);
-  });
-}
-
-populateContent();
-setupThemeToggle();
-setupTerminalMiniFeed();
-setupSiteMarkPrompt();
-setupSecretTerminal();
+renderProfile();
+renderSkills();
+renderProjects();
+renderContact();
+setupTheme();
 setupAvatarSprite();
+setupClock();
+setupWorkspaceTracking();
+setupScrollProgress();
+setupAsciiProcess();
+setupSecretTerminal();
 revealHero();
-updateParallax();
-updateScrollProgress();
-
-window.addEventListener("scroll", updateParallax, { passive: true });
-window.addEventListener("scroll", updateScrollProgress, { passive: true });
-window.addEventListener("resize", updateParallax);
-window.addEventListener("resize", updateScrollProgress);

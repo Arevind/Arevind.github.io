@@ -3,101 +3,191 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="A playful terminal lab hidden inside Arevind Mohan's portfolio.">
-  <title>rvnd | Terminal Lab</title>
+  <meta name="description" content="A small interactive Linux playground hidden inside Arevind Mohan's portfolio.">
+  <meta name="theme-color" content="#070b0a">
+  <title>rvnd | kernel playground</title>
   <link rel="icon" href="favicon.ico" sizes="any">
   <link rel="icon" type="image/png" href="assets/favicon-avatar.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Space+Mono:wght@400;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="preload" href="assets/fonts/GoogleSansFlex.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/GoogleSansCode.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="theme.css">
   <link rel="stylesheet" href="lab.css">
 </head>
 <body>
-  <div class="lab-shell">
-    <header class="lab-header">
-      <a class="lab-mark" href="index.html">$ cd ..</a>
-      <div class="lab-header-actions">
-        <p class="lab-header-label">terminal lab // unnecessary but delightful</p>
-        <button class="lab-theme-toggle" id="lab-theme-toggle" type="button" aria-label="Toggle color theme">
-          <span>theme</span>
-          <span id="lab-theme-value">dark</span>
-        </button>
+  <a class="skip-link" href="#lab-stage">Skip to playground</a>
+  <header class="lab-bar">
+    <a class="lab-home" href="index.html"><span>rvnd</span>@portfolio</a>
+    <div class="lab-workspaces" aria-label="Workspace status">
+      <span>1:home</span><b>6:lab</b><span class="lab-now" id="lab-now">overview.proc</span>
+    </div>
+    <div class="lab-bar-status">
+      <span id="lab-clock">--:--</span>
+      <button id="lab-theme-toggle" type="button" aria-label="Switch color theme">theme:<span id="lab-theme-value">dark</span></button>
+    </div>
+  </header>
+
+  <main class="lab-main" id="lab-main">
+    <nav class="lab-launcher" aria-label="Lab activities">
+      <div class="launcher-mark" aria-hidden="true"><span>/</span>LAB</div>
+      <div class="launcher-items">
+        <button class="launcher-item is-active" type="button" data-view-target="overview" aria-pressed="true"><span>01</span>overview</button>
+        <button class="launcher-item" type="button" data-view-target="snake" aria-pressed="false"><span>02</span>snake.bin</button>
+        <button class="launcher-item" type="button" data-view-target="pet" aria-pressed="false"><span>03</span>pet.proc</button>
+        <button class="launcher-item" type="button" data-view-target="signal" aria-pressed="false"><span>04</span>signal.fm</button>
+        <button class="launcher-item" type="button" data-view-target="purge" aria-pressed="false"><span>05</span>purge.exe</button>
       </div>
-    </header>
+      <a class="launcher-exit" href="index.html"><span>esc</span> cd ..</a>
+    </nav>
 
-    <main class="lab-main">
-      <section class="lab-hero lab-window" data-pane="lab://boot">
-        <div class="lab-copy">
-          <p class="lab-kicker">side quest unlocked</p>
-          <h1>Terminal playground for curious people.</h1>
+    <section class="lab-stage" id="lab-stage" aria-live="polite">
+      <header class="stage-chrome">
+        <p><span class="status-dot"></span> process <b id="active-process">overview.proc</b></p>
+        <p>pid <span id="active-pid">0610</span> / tty6</p>
+      </header>
+
+      <article class="lab-view overview-view is-active" data-view="overview">
+        <div class="overview-copy">
+          <p class="lab-path">rvnd@portfolio:~$ ./play</p>
+          <h1>Kernel<br><span>playground.</span></h1>
+          <p class="overview-note">Five harmless processes. Zero productive outcomes.</p>
         </div>
-        <div class="lab-terminal-readout">
-          <p>> lab status: online</p>
-          <p>> current user: rvnd</p>
-          <p>> side quest mood: harmless chaos</p>
-          <p>> recommended action: <span>press start on snake</span></p>
+        <div class="kernel-orbit" id="kernel-orbit" aria-hidden="true">
+          <span class="orbit-ring ring-one"></span>
+          <span class="orbit-ring ring-two"></span>
+          <span class="orbit-ring ring-three"></span>
+          <span class="kernel-core">rv</span>
+          <i class="orbit-node node-one"></i>
+          <i class="orbit-node node-two"></i>
+          <i class="orbit-node node-three"></i>
         </div>
-      </section>
+        <div class="boot-feed" id="boot-feed" aria-label="System messages">
+          <p><span>[ok]</span> curiosity daemon online</p>
+          <p><span>[ok]</span> pet privileges elevated</p>
+          <p><b>[warn]</b> seriousness module missing</p>
+        </div>
+      </article>
 
-      <section class="lab-grid">
-        <article class="lab-window" data-pane="fortune.sys">
-          <div class="lab-card-head">
-            <h2>fortune</h2>
-            <button class="lab-action" id="fortune-button" type="button">run</button>
+      <article class="lab-view snake-view" data-view="snake" hidden>
+        <div class="view-title">
+          <div><p>02 / arcade</p><h2>Kernel crawl</h2></div>
+          <div class="lab-action-row">
+            <button class="lab-action" id="snake-start" type="button">start</button>
+            <button class="lab-action" id="snake-reset" type="button">reset</button>
           </div>
-          <div class="lab-output" id="fortune-output">$ waiting for fortune...</div>
-        </article>
+        </div>
+        <div class="snake-wrap">
+          <div class="snake-hud" aria-hidden="true">
+            <span>snake.bin</span>
+            <span>score <b id="snake-score">000</b></span>
+            <span>speed <b id="snake-speed">01x</b></span>
+          </div>
+          <pre class="lab-snake" id="lab-snake-board" aria-label="Terminal snake game board"></pre>
+          <div class="snake-scanline" aria-hidden="true"></div>
+        </div>
+        <div class="snake-footer">
+          <p class="lab-status" id="lab-snake-status">status // press start, then use arrow keys or WASD</p>
+          <div class="snake-dpad" aria-label="Snake direction controls">
+            <button type="button" data-snake-direction="up" aria-label="Move up">^</button>
+            <button type="button" data-snake-direction="left" aria-label="Move left">&lt;</button>
+            <button type="button" data-snake-direction="down" aria-label="Move down">v</button>
+            <button type="button" data-snake-direction="right" aria-label="Move right">&gt;</button>
+          </div>
+        </div>
+      </article>
 
-        <article class="lab-window" data-pane="pet.proc">
-          <div class="lab-card-head">
-            <h2>ascii pet</h2>
-            <p class="lab-card-meta">autonomous process</p>
+      <article class="lab-view pet-view" data-view="pet" hidden>
+        <div class="view-title"><div><p>03 / daemon</p><h2>Pet process</h2></div><span class="live-label">autonomous</span></div>
+        <div class="pet-habitat" id="pet-habitat">
+          <div class="pet-moon" aria-hidden="true"></div>
+          <div class="pet-shell" id="pet-shell">
+            <p class="pet-bubble" id="pet-bubble">hello, human.</p>
+            <pre class="lab-pet" id="lab-pet"> /\_/\\
+( o.o )
+ > ^ &lt;</pre>
           </div>
-          <pre class="lab-pet" id="lab-pet">(=^..^=)</pre>
-          <p class="lab-pet-status" id="lab-pet-status">status // calm</p>
+          <div class="pet-floor" aria-hidden="true"></div>
+        </div>
+        <div class="pet-dashboard">
+          <div class="pet-vitals" aria-label="Pet vitals">
+            <p><span>hunger</span><i><b id="pet-hunger-bar"></b></i><output id="pet-hunger">82%</output></p>
+            <p><span>energy</span><i><b id="pet-energy-bar"></b></i><output id="pet-energy">74%</output></p>
+          </div>
+          <p class="lab-status" id="lab-pet-status">status // calm</p>
           <div class="lab-action-row">
             <button class="lab-action" data-pet-action="feed" type="button">feed</button>
+            <button class="lab-action" data-pet-action="play" type="button">play</button>
             <button class="lab-action" data-pet-action="compile" type="button">compile</button>
             <button class="lab-action" data-pet-action="sleep" type="button">sleep</button>
           </div>
-        </article>
+        </div>
+      </article>
 
-        <article class="lab-window" data-pane="snake.bin">
-          <div class="lab-card-head">
-            <h2>terminal snake</h2>
-            <div class="lab-action-row">
-              <button class="lab-action" id="snake-start" type="button">start</button>
-              <button class="lab-action" id="snake-reset" type="button">reset</button>
-            </div>
-          </div>
-          <pre class="lab-snake" id="lab-snake-board"></pre>
-          <p class="lab-pet-status" id="lab-snake-status">status // press start, then use arrow keys</p>
-        </article>
+      <article class="lab-view signal-view" data-view="signal" hidden>
+        <div class="view-title"><div><p>04 / tuner</p><h2>Find the signal</h2></div><span class="signal-score" id="signal-score">lock 00%</span></div>
+        <div class="scope" id="signal-scope" aria-label="Animated signal visualizer">
+          <div class="scope-grid"></div>
+          <div class="scope-wave" id="scope-wave" aria-hidden="true"></div>
+          <span class="scope-target">target: 73.0 MHz</span>
+        </div>
+        <div class="signal-controls">
+          <label for="signal-frequency"><span>frequency</span><output id="frequency-value">42.0 MHz</output></label>
+          <input id="signal-frequency" type="range" min="1" max="100" value="42">
+          <label for="signal-gain"><span>gain</span><output id="gain-value">35%</output></label>
+          <input id="signal-gain" type="range" min="5" max="100" value="35">
+        </div>
+        <p class="lab-status" id="signal-status">status // tune frequency to acquire the very important cat video</p>
+      </article>
 
-        <article class="lab-window" data-pane="commands.log">
-          <div class="lab-card-head">
-            <h2>command deck</h2>
-            <div class="lab-chip-row">
-              <button class="lab-chip" data-command="cd-home" type="button">cd ..</button>
-              <button class="lab-chip" data-command="neofetch" type="button">neofetch</button>
-              <button class="lab-chip" data-command="htop" type="button">htop</button>
-              <button class="lab-chip" data-command="sl" type="button">sl</button>
-              <button class="lab-chip" data-command="cowsay" type="button">cowsay</button>
-            </div>
+      <article class="lab-view purge-view" data-view="purge" hidden>
+        <div class="view-title">
+          <div><p>05 / reaction test</p><h2>Memory purge</h2></div>
+          <span>score <b id="purge-score">000</b></span>
+        </div>
+        <div class="purge-field" id="purge-field" aria-label="Memory purge reaction game">
+          <div class="purge-head">
+            <span>PID</span><span>PROCESS</span><span>MEM</span><span>STATE</span>
           </div>
-          <div class="lab-output lab-output-large" id="command-output">$ pick a command to fake-run...</div>
-        </article>
+          <div class="purge-idle" id="purge-idle">
+            <strong>kill -9 corruption</strong>
+            <span>start the scan, then click amber processes before they escape</span>
+            <button class="lab-action" id="purge-start" type="button">start scan</button>
+          </div>
+          <div class="purge-grid" id="purge-grid"></div>
+        </div>
+        <p class="lab-status" id="purge-status">status // memory stable // no suspicious processes</p>
+      </article>
+    </section>
 
-        <article class="lab-window lab-window-wide" data-pane="orbit.log">
-          <div class="lab-card-head">
-            <h2>background noise</h2>
-            <p class="lab-card-meta">self-updating</p>
-          </div>
-          <div class="lab-output lab-output-large" id="lab-log-stream">$ waiting for background noise...</div>
-        </article>
-      </section>
-    </main>
-  </div>
+    <aside class="process-rail" aria-label="Live process monitor">
+      <header><span>process monitor</span><i>live</i></header>
+      <dl class="process-stats">
+        <div><dt>uptime</dt><dd id="lab-uptime">00:00:00</dd></div>
+        <div><dt>mood</dt><dd id="lab-mood">curious</dd></div>
+        <div><dt>whimsy</dt><dd><span class="meter"><i></i></span>97%</dd></div>
+      </dl>
+      <div class="mini-pet" aria-label="Autonomous ASCII pet status">
+        <p>pet.proc</p>
+        <pre id="mini-pet">/\_/\\
+( o.o )</pre>
+        <span id="mini-pet-status">watching tty6</span>
+      </div>
+      <div class="event-stream">
+        <p>tail -f /var/log/fun</p>
+        <div id="lab-log-stream" aria-live="off"></div>
+      </div>
+    </aside>
+
+    <section class="command-line" aria-label="Terminal command line">
+      <div class="command-output" id="command-output" aria-live="polite">type <b>help</b>, or launch a process above</div>
+      <form id="command-form" autocomplete="off">
+        <label for="command-input"><span>rvnd@lab</span>:~$</label>
+        <input id="command-input" name="command" type="text" spellcheck="false" aria-describedby="command-hint">
+        <span class="command-cursor" aria-hidden="true">_</span>
+        <button type="submit">run</button>
+      </form>
+      <p id="command-hint">try: help, fortune, neofetch, htop, sl, cowsay, clear, cd ..</p>
+    </section>
+  </main>
 
   <script src="lab.js"></script>
 </body>
