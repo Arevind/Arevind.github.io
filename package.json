@@ -1,0 +1,11 @@
+{
+  "name": "arevind-portfolio",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "deploy": "cf deploy ."
+  },
+  "devDependencies": {
+    "cf": "^1.0.0"
+  }
+}
